@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bobby Sandbox Beta · Arcade</title>
+<link rel="icon" href="../preview/index.png">
+<link rel="stylesheet" href="../../shared/player/game-page.css">
+<link rel="stylesheet" href="../../shared/player/controller.css">
+<style>
+* { box-sizing:border-box; }
+body { margin:0; background:#08172a; color:#dbeeff; font:16px/1.4 system-ui,sans-serif; }
+main { max-width:1000px; margin:auto; padding:8px max(12px,env(safe-area-inset-right)) 20px max(12px,env(safe-area-inset-left)); }
+header { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; margin-bottom:8px; }
+h1 { margin:0; font-size:clamp(1.2rem,4vw,1.7rem); }
+a { color:#9bd8ff; }
+.stage { position:relative; border:1px solid #3578ab; border-radius:9px; background:#071629; overflow:hidden; aspect-ratio:16/9; }
+canvas { width:100%; height:100%; display:block; touch-action:none; }
+#cover { position:absolute; inset:0; background:#071629e8; display:grid; place-content:center; text-align:center; padding:14px; }
+[hidden], #cover[hidden] { display:none !important; }
+button { font:600 .9rem system-ui; border:1px solid #467eb5; background:#102a45; color:#e0f2ff; border-radius:8px; min-height:44px; padding:6px 12px; cursor:pointer; }
+button:focus-visible, a:focus-visible { outline:2px solid #f6bc68; outline-offset:2px; }
+#actions { display:flex; flex-wrap:wrap; gap:6px; align-items:center; padding-top:8px; }
+#stick { width:auto; }
+#stick .arcade-action-buttons { display:none; }
+#stick .arcade-joystick { --arcade-stick-base:#102a45; --arcade-stick-knob:#3e80af; --arcade-stick-border:#75b4e0; }
+p { margin:8px 0; }
+#touch-help { display:none; }
+@media (any-pointer:coarse) {
+ #keyboard-help { display:none; } #touch-help { display:block; }
+}
+@media (any-pointer:coarse) and (orientation:landscape) {
+ .stage { width:min(100%,calc((100dvh - 100px) * 16 / 9)); margin:auto; }
+ .play-area { position:relative; }
+ #actions { position:absolute; inset:auto 4px 4px 4px; pointer-events:none; }
+ #actions button, #stick .arcade-joystick { pointer-events:auto; }
+ #stick { margin-right:auto; }
+}
+</style>
+<script type="module" src="../../shared/player/game-page.js"></script>
+</head>
+<body>
+<main>
+<header><h1>Sandbox Beta</h1><a href="../">Bobby Workspace</a></header>
+<div class="play-area">
+ <div class="stage">
+  <canvas id="yard" width="768" height="432" tabindex="0" aria-label="Bobby’s blue-grid sandbox"></canvas>
+  <div id="cover"><div><p id="status" role="status">Drop a block on the gold marker.</p><button id="start">Start Sandbox</button></div></div>
+ </div>
+ <div id="actions" hidden>
+  <div id="stick"></div>
+  <button type="button" data-key="KeyQ">Look left</button>
+  <button type="button" data-key="KeyE">Look right</button>
+  <button type="button" data-key="Space">Drop Block</button>
+  <button type="button" data-key="KeyR">Reset Yard</button>
+ </div>
+</div>
+<p id="keyboard-help">WASD move · Q / E turn · Space drops a block · R resets</p>
+<p id="touch-help">Use the joystick to move. Drop a block on the gold marker.</p>
+</main>
+<script src="../preview/index.js"></script>
+<script type="module" src="sandbox.js"></script>
+</body>
+</html>
