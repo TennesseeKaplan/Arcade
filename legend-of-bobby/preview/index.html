@@ -12,7 +12,7 @@
 </style>
 </head>
 <body><main>
-<header><img src="../assets/title-logo.png" alt="The Legend of Bobby"><h1>Coastal Pass</h1><span class="build">Playtest BOBBY-001</span></header>
+<header><img src="../assets/title-logo.png" alt="The Legend of Bobby"><h1>Coastal Pass</h1><span class="build">Rigged Bobby playtest</span></header>
 <div class="stage">
 <canvas id="canvas" width="768" height="432" tabindex="0" aria-label="Coastal Pass 3D playtest"></canvas>
 <div id="cover" class="cover"><div><h2>Coastal Pass</h2><p id="load-status">Follow the path around the bend and try the practice strike.</p><button id="start">Start Playtest</button></div></div>
@@ -49,7 +49,7 @@ window.bobbyPlaytest={
 };
 byId('start').onclick=async()=>{
  byId('start').disabled=true;
- const config={"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1251728,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+ const config={"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1390924,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
  config.canvas=canvas;
  const engine=new Engine(config);
  try{

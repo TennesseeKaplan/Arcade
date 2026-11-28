@@ -3,33 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The Legend of Bobby · Concept Pieces</title>
+<title>Bobby Workspace · Arcade</title>
 <link rel="stylesheet" href="../shared/player/game-page.css">
 <script type="module" src="../shared/player/game-page.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#15201d;color:#f6edda;font:16px/1.5 system-ui,sans-serif}main{max-width:640px;margin:auto;padding:20px 18px 40px}header img{display:block;width:min(100%,360px);height:auto;margin:0 auto 18px}h1{font:700 clamp(26px,6vw,37px) Georgia,serif;margin:0 0 14px}details{border:1px solid #526e60;border-radius:10px;background:#203029;margin:8px 0}summary{min-height:48px;display:list-item;padding:11px 13px;cursor:pointer;font-weight:700}ul{margin:0 13px 9px 26px;padding:0 0 0 12px;border-left:1px solid #526e60;list-style:none}a{display:inline-flex;align-items:center;min-height:44px;color:#f9d697;text-underline-offset:3px}a:focus-visible,summary:focus-visible{outline:2px solid #f9d697;outline-offset:2px}.nav-link{margin:0 0 10px}
+* { box-sizing: border-box; }
+body { margin: 0; background: #15201d; color: #f6edda; font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 720px; margin: auto; padding: 24px max(18px, env(safe-area-inset-right)) 40px max(18px, env(safe-area-inset-left)); }
+h1, h2 { font-family: Georgia, serif; line-height: 1.15; }
+h1 { font-size: clamp(32px, 7vw, 48px); margin: 0 0 12px; }
+h2 { font-size: 24px; margin: 0 0 8px; }
+p { margin: 0 0 12px; }
+section { border: 1px solid #526e60; border-radius: 12px; background: #203029; margin-top: 16px; padding: 16px; }
+section img { display: block; width: min(100%, 260px); height: auto; margin: 0 0 14px; }
+ul { margin: 0; padding: 0; list-style: none; }
+a { display: inline-flex; align-items: center; min-height: 44px; color: #f9d697; text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid #f9d697; outline-offset: 2px; }
 </style>
 </head>
 <body>
 <main>
-<header><img src="assets/title-logo.png" alt="The Legend of Bobby"></header>
-<h1>Concept Pieces</h1>
-<details open>
- <summary>Character</summary>
+<header>
+ <h1>Bobby Workspace</h1>
+ <p>Bobby is Arcade’s rigged 3D test character for trying out movement, cameras, animation, and environments.</p>
+</header>
+<section aria-labelledby="character-heading">
+ <h2 id="character-heading">Bobby the character</h2>
  <ul>
   <li><a href="model/">View Bobby in 3D</a></li>
-  <li><a href="assets/bobby.glb" download>Download GLB</a></li>
-  <li><a href="assets/bobby.bbmodel" download>Download Blockbench Model</a></li>
+  <li><a href="characters/bobby/bobby_rig.glb" download>Download animated GLB</a></li>
+  <li><a href="assets/bobby.glb" download>Download original GLB</a></li>
+  <li><a href="assets/bobby.bbmodel" download>Download Blockbench source</a></li>
  </ul>
-</details>
-<details>
- <summary>Title Art</summary>
- <ul><li><a href="assets/title-logo.png" download>Download Title Logo</a></li></ul>
-</details>
-<details>
- <summary>Playtest</summary>
- <ul><li><a href="preview/">Play Coastal Pass on Desktop</a></li></ul>
-</details>
+</section>
+<section aria-labelledby="game-heading">
+ <img src="assets/title-logo.png" alt="">
+ <h2 id="game-heading">The Legend of Bobby</h2>
+ <p>An original Oʻahu adventure and Bobby’s first playable demo.</p>
+ <ul>
+  <li><a href="preview/">Play Coastal Pass with a keyboard</a></li>
+  <li><a href="assets/title-logo.png" download>Download title artwork</a></li>
+ </ul>
+</section>
 </main>
 </body>
 </html>
