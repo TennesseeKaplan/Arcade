@@ -35,11 +35,6 @@ Use the [game development decision guide](architecture/game-development/) to cho
 
 ## Deployment and smoke checks
 
-GitHub Pages serves `main` from the repository root. Keep game URLs stable and resolve assets relative to their pages so the site works under `/Arcade/`. The static pages and committed Godot exports are the deployable files.
+The [deployment runbook](DEPLOY.md) covers the publishing source, local smoke checks, live verification, and rollback. Keep game URLs stable and resolve assets relative to their pages so the site works under `/Arcade/`.
 
-1. Serve the root over HTTP using the [README command](README.md#preview-locally).
-2. Launch the changed game from the homepage. Check its controls, any sound activation, reload behavior, and Back to Arcade.
-3. For shared browser changes, compare Desperados start, reload, and return navigation before and after the change. Also test a second game that uses the changed code.
-4. After Pages publishes, open the normal Arcade link and verify that the public page and dependent files match the intended version.
-
-The repository includes [Bobby browser smoke tests](legend-of-bobby/README.md#browser-smoke-tests). The other game checks above are manual. Tina’s World uses a client-side gate, so Pages still serves its game files as static assets.
+The repository includes [Bobby browser smoke tests](legend-of-bobby/README.md#browser-smoke-tests). The other game checks in the runbook are manual. Tina’s World uses a client-side gate, so Pages still serves its game files as static assets.

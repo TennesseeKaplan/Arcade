@@ -25,10 +25,11 @@ Open [the local Arcade](http://127.0.0.1:8731/). Serve the repository root so th
 
 ## Maintain and publish
 
+- [Deployment runbook](DEPLOY.md) covers release checks, publishing, and rollback.
 - [Architecture](ARCHITECTURE.md) explains the shared browser code, run state, and deployment checks.
 - [Game development decision guide](architecture/game-development/README.md) covers how to evaluate and share new systems.
 - [Bobby maintenance guide](legend-of-bobby/README.md) covers assets, the Godot export, and desktop and touch smoke tests.
 
-GitHub Pages publishes the repository root from `main`. For a game release, check the normal Arcade link after Pages finishes and confirm that it serves the expected build and assets. The [archived Desperados leaderboard](architecture/leaderboard/README.md) requires a separate backend. The live game shows the finishing time.
+The [archived Desperados leaderboard](architecture/leaderboard/README.md) requires a separate backend. The live game shows the finishing time.
 
 The repository has no top-level license. Third-party notices are included with the [Blueprint styles](shared/player/blueprint/LICENSE) and [Godot export](legend-of-bobby/preview/licenses/). Check reuse permission before redistributing original Arcade code or assets.
