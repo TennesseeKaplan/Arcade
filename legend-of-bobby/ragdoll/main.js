@@ -225,22 +225,22 @@ async function start(){
    else camera.position.copy(orbit.target).add(view)
    orbit.update()
  }
- function act(i){
-   release()
-   if(i===2)return reset()
-   if(i===0)reset()
+ function drop(){
+   reset()
    running=true
-   for(const {body} of parts)body.velocity.set(i?3.5:.35,i?5:0,i?Math.random()-.5:.45)
-   parts[1].body.angularVelocity.set(1,0,i?-10:0)
+   for(const {body} of parts)body.velocity.set(.35,0,.45)
+   parts[1].body.angularVelocity.set(1,0,0)
    for(const {body,bone} of parts){
      if(bone.name.startsWith("thigh"))body.angularVelocity.x=-1.3
      if(bone.name.startsWith("shin"))body.angularVelocity.x=1.3
    }
  }
- document.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>act(i))
+ document.getElementById('drop').onclick=drop
+ document.getElementById('reset').onclick=()=>reset()
  onkeydown=e=>{
-   const i=['KeyR','KeyF','Escape'].indexOf(e.code)
-   if(i>=0&&!e.repeat)act(i)
+   if(e.repeat)return
+   if(e.code==='KeyR')drop()
+   if(e.code==='Escape')reset()
  }
  reset(true)
  let last=performance.now()

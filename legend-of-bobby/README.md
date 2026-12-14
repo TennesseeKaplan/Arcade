@@ -4,7 +4,7 @@ The [Bobby Workspace](https://tennesseekaplan.github.io/Arcade/legend-of-bobby/)
 
 | Entry | What is available |
 | --- | --- |
-| [Bobby Ragdoll](ragdoll/index.html) | Drag Bobby to lift him, drag the background to orbit, or choose Drop, Fling, or Reset. |
+| [Bobby Ragdoll](ragdoll/index.html) | Drag Bobby to lift him, drag the background to orbit, or choose Drop or Reset. |
 | [Character viewer](model/index.html) | Rotate and zoom the original Bobby model, including with touch |
 | [Coastal Pass](preview/index.html) | An Oʻahu-inspired encounter with Rina, a dialogue preview, and one practice sword strike |
 | [Sandbox Beta](sandbox/index.html) | A separate block-placement yard with desktop and touch controls |

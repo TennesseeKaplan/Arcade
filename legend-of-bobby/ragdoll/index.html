@@ -1,9 +1,9 @@
 <!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><title>Bobby / Project32</title>
 <style>
-a{color:#caf6ee;pointer-events:auto;font:14px system-ui;letter-spacing:0}body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;margin:0;background:#102033;color:white;font: bold 15px system-ui;overflow:hidden}canvas{cursor:grab;display:block;touch-action:none}header,footer{position:absolute;left:5%;pointer-events:none}header{top:5%;font-size:clamp(22px,4vw,40px);letter-spacing:-1px}small{display:block;color:#78eed4;font: bold 12px monospace;letter-spacing:3px}footer{bottom:5%;width:90%;text-align:center}button{border:0;background:#17334c;color:white;font:inherit;padding:14px 4vw;border-radius:24px;cursor:pointer;pointer-events:auto}button:nth-child(2){background:#ffbd53;color:#172136}button:hover{filter:brightness(1.25)}span{display:block;font:13px system-ui;margin-bottom:10px}
+a{color:#caf6ee;pointer-events:auto;font:14px system-ui;letter-spacing:0}body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;margin:0;background:#102033;color:white;font: bold 15px system-ui;overflow:hidden}canvas{cursor:grab;display:block;touch-action:none}header,footer{position:absolute;left:5%;pointer-events:none}header{top:5%;font-size:clamp(22px,4vw,40px);letter-spacing:-1px}small{display:block;color:#78eed4;font: bold 12px monospace;letter-spacing:3px}footer{bottom:5%;width:90%;text-align:center}button{border:0;background:#17334c;color:white;font:inherit;padding:14px 4vw;border-radius:24px;cursor:pointer;pointer-events:auto}#drop{background:#ffbd53;color:#172136}button:hover{filter:brightness(1.25)}span{display:block;font:13px system-ui;margin-bottom:10px}
 @media(max-height:500px){header{top:2%;font-size:18px}small{display:none}footer{bottom:2%}button{padding:12px 5vw}span{margin-bottom:3px}}
 </style>
 <header><a href="../../">← Arcade</a> · <a href="../">Bobby Workspace</a><small>PROJECT32 / 01</small>Bobby Ragdoll</header>
-<footer><span>Drag Bobby to lift · Drag the scene to rotate</span><button>Drop</button> <button>Fling</button> <button>Reset</button></footer>
-<script type="module" src="bundle.js"></script>
+<footer><span>Drag Bobby to lift · Drag the scene to rotate</span><button id="drop">Drop</button> <button id="reset">Reset</button></footer>
+<script type="module" src="bundle.js?v=drag2"></script>
 </html>
