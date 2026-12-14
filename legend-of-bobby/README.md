@@ -4,6 +4,7 @@ The [Bobby Workspace](https://tennesseekaplan.github.io/Arcade/legend-of-bobby/)
 
 | Entry | What is available |
 | --- | --- |
+| [Bobby Ragdoll](ragdoll/index.html) | Drag Bobby to lift him, drag the background to orbit, or choose Drop, Fling, or Reset. |
 | [Character viewer](model/index.html) | Rotate and zoom the original Bobby model, including with touch |
 | [Coastal Pass](preview/index.html) | An Oʻahu-inspired encounter with Rina, a dialogue preview, and one practice sword strike |
 | [Sandbox Beta](sandbox/index.html) | A separate block-placement yard with desktop and touch controls |
@@ -102,3 +103,14 @@ Build one short loop through the town square, boathouse, and spillway. Bobby can
 Use this slice to see whether the camera keeps Bobby visible in tight spaces, prompts choose the intended target, the landmark guides players without instructions, and touch movement stays comfortable in landscape. If saves are added, test reloading before and after the water lowers. Profile the slice on a real phone before setting scene-size and texture budgets or committing to a larger map.
 
 </details>
+
+### Rebuild the ragdoll
+
+The standalone playground uses the animated GLB and a local browser bundle. From `legend-of-bobby/ragdoll/`, run the following with Node and npm installed.
+
+```sh
+npm install --no-save --package-lock=false three@0.187.0 cannon-es@0.20.0 esbuild@0.28.2
+npx esbuild main.js --bundle --minify --outfile=bundle.js
+```
+
+Keep [the dependency licenses](ragdoll/LICENSES.txt) with the bundle. Test the page through the local Arcade server.
