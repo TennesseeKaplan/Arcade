@@ -4,6 +4,7 @@ A collection of original browser games. [Open the Arcade](https://tennesseekapla
 
 | On the Arcade | Repository folder | Status |
 | --- | --- | --- |
+| The Black Knight | [black-knight](black-knight/) | [The Pit](goblin-duel/) combat playtest and [Character Workshop](black-knight/workshop/) |
 | Carl Eats Éclairs | [carl-eats-eclairs](carl-eats-eclairs/) | Playable |
 | Chase’s Blackjack Table | [chases-blackjack-table](chases-blackjack-table/) | Playable |
 | Desperados | [desperados](desperados/) | Playable |
