@@ -26,6 +26,8 @@ p{color:#b6c8db;margin:0 0 24px}
 b{color:#f4c474;margin-top:auto;font-size:15px}
 nav a:hover,section a:hover b{color:#fff}
 @media(max-width:730px){section{flex-direction:column;gap:18px}main{max-width:520px}p{margin-bottom:16px}}
+.bases{display:flex;aspect-ratio:16/9;overflow:hidden;background:#101c2c}
+.bases img{width:50%;height:100%;object-fit:cover;transform:scale(1.29);clip-path:inset(0 11%)}
 </style>
 <main>
  <nav><a href="../">← Arcade</a><small>Project 32</small></nav>
@@ -41,11 +43,18 @@ nav a:hover,section a:hover b{color:#fff}
     <b>Enter The Pit &nbsp; →</b>
    </div>
   </a>
-  <a href="workshop/">
+  <a href="workshop/#models">
+   <span class="bases"><img src="human-01.png" alt="Human 01"><img src="goblin-01.png" alt="Goblin 01"></span>
+   <div><small>Model library · 0.18.2</small><h2>Models</h2>
+    <p>Start with a blank human or goblin. Inspect the mesh, wrap a skin and pose the fingers.</p>
+    <b>View models &nbsp; →</b>
+   </div>
+  </a>
+  <a href="workshop/#characters">
    <img src="workshop.webp" alt="Character models from the Workshop.">
-   <div><small>Development tool · 0.18.1</small><h2>Character Workshop</h2>
-    <p>Swap clothing skins on Human 01 and Goblin 01 or study a strike frame by frame.</p>
-    <b>Open Workshop &nbsp; →</b>
+   <div><small>Character Workshop · 0.18.2</small><h2>Characters</h2>
+    <p>Inspect Mark and the Pit Goblin, change equipment and study attacks frame by frame.</p>
+    <b>View characters &nbsp; →</b>
    </div>
   </a>
  </section>
