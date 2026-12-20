@@ -139,7 +139,7 @@ pre{position:absolute;top:100%;right:0;margin:0;background:#111c2b;max-height:55
   <button id="inspectBase" aria-pressed="false">Show base</button>
  </div>
  <div class="row" id="layers" role="group" aria-label="Visible layers">
-  <button id="details" aria-pressed="true">Head details</button>
+  <button id="details" hidden aria-pressed="true">Head details</button>
   <button id="showOutfit" aria-pressed="true">Outfit</button>
   <button id="showGear" aria-pressed="true">Gear</button>
  </div>
@@ -1860,7 +1860,7 @@ function applyLayers(){
 }
 $('inspectBase').onclick=()=>{inspect=!inspect;applyLayers()};
 layerIds.forEach((id,i)=>$(id).onclick=()=>{
- if(inspect){inspect=false; layers.fill(false)}
+ if(inspect){inspect=false; layers.fill(false); layers[0]=true}
  layers[i]=!layers[i];
  applyLayers();
 });
