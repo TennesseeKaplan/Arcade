@@ -13,11 +13,13 @@ main{position:relative;width:min(100vw,177.7778dvh);aspect-ratio:16/9;--height:3
 #tools{position:absolute;top:8px;right:8px;display:flex;gap:6px}
 .square{width:var(--height);padding:0}
 svg {height:17px; width:17px; flex:none; fill:none; stroke:currentColor; stroke-linejoin:round; stroke-linecap:round; stroke-width:1.55}
-button,select {
+button,select,#arcade {
   height:var(--height); display:inline-flex; align-items:center; justify-content:center; gap:7px;
   border:1px solid var(--edge); border-radius:5px; padding:0 12px; cursor:pointer;
   color:var(--paper); font:600 13px system-ui; background:#1b1420d9; white-space:nowrap
 }
+#arcade{position:absolute;top:8px;left:8px;text-decoration:none}
+#arcade:hover{background:#372333}
 button svg, .selector svg {color:var(--gold)}
 button:is(:hover,[aria-expanded=true]),select:hover {background:#372333; border-color:#ffcd83a1}
 button:disabled {cursor:progress; opacity:.72}
@@ -46,6 +48,7 @@ main{position:absolute;--height:44px}
 </style></head><body>
 <main>
 <canvas width="960" height="540" id="game" tabindex="0" aria-label="The Village"></canvas>
+<a id="arcade" href="../../">← Back to Arcade</a>
 <div id="tools" hidden>
       <button class="square" id="centerBtn" title="Center camera (C)" aria-label="Center camera (C)">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.4"/><path d="M10 1v5m0 8v5M1 10h5m8 0h5"/></svg>
