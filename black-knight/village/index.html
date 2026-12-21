@@ -2668,12 +2668,37 @@ for(const el of $('pad').children){
 }
 
 // The approved Market Day render is 96 beats at 130 bpm plus one second of decay.
-let audio, music;
+let audio, music, media;
+function playVillageTrack(){
+  // Older iOS can route Web Audio through the silent switch. Use its media player.
+  if(!media){
+    media=new Audio(URL.createObjectURL(new Blob([bytes('village.mp3')],{type:'audio/mpeg'})));
+    media.loop=true;
+  }
+  if(media.paused)media.play().catch(error=>{
+    if(!['NotAllowedError','AbortError'].includes(error.name))console.warn(error);
+  });
+}
 async function startVillageMusic(){
-  if(!window.AudioContext || document.hidden)return;
-  audio ??= new AudioContext();
+  if(document.hidden)return;
+  const Context=window.AudioContext || window.webkitAudioContext;
+  if(media || !Context)return playVillageTrack();
+  if(!audio){
+    const ios=/iP(hone|ad|od)/.test(navigator.userAgent) ||
+      (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+    try {
+      if(navigator.audioSession)navigator.audioSession.type='playback';
+      else if(ios)return playVillageTrack();
+      audio=new Context();
+    } catch {return playVillageTrack()}
+  }
+  // Request output synchronously while the gesture is active, before MP3 decoding.
   if(audio.state!=='running')audio.resume().catch(console.warn);
   if(music)return;
+  const prime=audio.createBufferSource();
+  prime.buffer=audio.createBuffer(1,1,audio.sampleRate);
+  prime.connect(audio.destination);
+  prime.start();
   music=audio.createBufferSource();
   try {
     const buffer=await audio.decodeAudioData(bytes('village.mp3').buffer);
@@ -2690,16 +2715,18 @@ async function startVillageMusic(){
     music.start();
   } catch(error) {
     music=null;
-    console.warn('Village Song unavailable',error);
+    console.warn('Trying media playback',error);
+    if(!document.hidden)playVillageTrack();
   }
 }
-for(const type of ['pointerdown','touchend','keydown','click']){
+for(const type of ['touchstart','pointerdown','pointerup','touchend','keydown','click']){
   window.addEventListener(type,startVillageMusic,{capture:true,passive:true});
 }
 document.addEventListener('visibilitychange',()=>{
-  if(!audio)return;
-  if(document.hidden)audio.suspend().catch(console.warn);
-  else startVillageMusic();
+  if(document.hidden){
+    media?.pause();
+    audio?.suspend().catch(console.warn);
+  } else if(audio || media)startVillageMusic();
 });
 
 $('centerBtn').onclick=()=>{emit('center');canvas.focus()};
