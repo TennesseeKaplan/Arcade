@@ -2672,12 +2672,20 @@ for(const el of $('pad').children){
 
 // The approved Market Day render is 96 beats at 130 bpm plus one second of decay.
 let audio, music, media;
-function playVillageTrack(){
-  // Older iOS can route Web Audio through the silent switch. Use its media player.
+// Prepare the element before the first drag. A joystick press may not
+// grant playback until pointerup, and dragging need not produce a click.
+function prepareVillageTrack(){
   if(!media){
     media=new Audio(URL.createObjectURL(new Blob([bytes('village.mp3')],{type:'audio/mpeg'})));
     media.loop=true;
+    media.preload='auto';
   }
+}
+const touchVillage=navigator.maxTouchPoints>0 || matchMedia('(pointer:coarse)').matches;
+if(touchVillage)prepareVillageTrack();
+
+function playVillageTrack(){
+  prepareVillageTrack();
   if(media.paused)media.play().catch(error=>{
     if(!['NotAllowedError','AbortError'].includes(error.name))console.warn(error);
   });
@@ -2687,11 +2695,8 @@ async function startVillageMusic(){
   const Context=window.AudioContext || window.webkitAudioContext;
   if(media || !Context)return playVillageTrack();
   if(!audio){
-    const ios=/iP(hone|ad|od)/.test(navigator.userAgent) ||
-      (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
     try {
       if(navigator.audioSession)navigator.audioSession.type='playback';
-      else if(ios)return playVillageTrack();
       audio=new Context();
     } catch {return playVillageTrack()}
   }
@@ -2722,8 +2727,18 @@ async function startVillageMusic(){
     if(!document.hidden)playVillageTrack();
   }
 }
+// Listen on the stick itself, outside Godot's canvas and independently
+// of the shared pad's pointer capture and synthetic click suppression.
+if(touchVillage){
+  for(const type of ['touchstart','touchend','pointerdown','pointerup']){
+    $('joy').addEventListener(type,startVillageMusic,{capture:true,passive:true});
+  }
+}
 for(const type of ['touchstart','pointerdown','pointerup','touchend','keydown','click']){
-  window.addEventListener(type,startVillageMusic,{capture:true,passive:true});
+  window.addEventListener(type,event=>{
+    if(touchVillage && $('joy').contains(event.target))return;
+    startVillageMusic();
+  },{capture:true,passive:true});
 }
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){
