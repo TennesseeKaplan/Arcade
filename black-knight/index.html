@@ -16,7 +16,7 @@ small{font-size:11px;color:#eec183;letter-spacing:.18em;text-transform:uppercase
 header{justify-content:center;gap:clamp(12px,2vw,28px);padding:clamp(32px,6vw,72px) 0}
 svg{width:clamp(30px,5vw,62px)}
 h1,h2{font:normal clamp(30px,7vw,80px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:0}
-section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:24px}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:24px}
 section a{display:flex;flex:1;flex-direction:column;background:#131f30;border:1px solid #334256;border-radius:14px;overflow:hidden}
 section a:is(:hover,:focus-visible){border-color:#f4c474}
 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#101c2c}
@@ -25,9 +25,7 @@ h2{font-size:clamp(28px,3.4vw,40px);margin:9px 0 12px}
 p{color:#b6c8db;margin:0 0 24px}
 b{color:#f4c474;margin-top:auto;font-size:15px}
 nav a:hover,section a:hover b{color:#fff}
-@media(max-width:730px){section{grid-template-columns:1fr;gap:18px}main{max-width:520px}p{margin-bottom:16px}}
-.bases{display:flex;aspect-ratio:16/9;overflow:hidden;background:#101c2c}
-.bases img{width:50%;height:100%;object-fit:cover;transform:scale(1.29);clip-path:inset(0 11%)}
+@media(max-width:810px){section{grid-template-columns:1fr;gap:18px}main{max-width:520px}p{margin-bottom:16px}}
 </style>
 <main>
  <nav><a href="../">← Arcade</a><small>Project 32</small></nav>
@@ -50,18 +48,11 @@ nav a:hover,section a:hover b{color:#fff}
     <b>Enter the village &nbsp; →</b>
    </div>
   </a>
-  <a href="workshop/#models">
-   <span class="bases"><img src="human-01.png" alt="Human 01"><img src="goblin-01.png" alt="Goblin 01"></span>
-   <div><small>Model library · 0.19.0</small><h2>Models</h2>
-    <p>Start with a blank human or goblin. Apply a skin, pose the fingers and save a character preset.</p>
-    <b>View models &nbsp; →</b>
-   </div>
-  </a>
-  <a href="workshop/#characters">
-   <img src="workshop.webp" alt="Character models from the Workshop.">
-   <div><small>Character Workshop · 0.19.0</small><h2>Characters</h2>
-    <p>Inspect each layer of Mark and the Pit Goblin on the same animation frame.</p>
-    <b>View characters &nbsp; →</b>
+  <a href="workshop/">
+   <img src="workshop.webp?v=020" alt="Mark, the Pit Goblin and NPC 1 in the character viewer.">
+   <div><small>Character viewer · 0.20</small><h2>Workshop</h2>
+    <p>Rotate the cast, step through animations and compare textured, clay and wireframe views.</p>
+    <b>Open Workshop &nbsp; →</b>
    </div>
   </a>
  </section>
