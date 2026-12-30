@@ -2996,7 +2996,12 @@ async function interact(){
     clearTimeout(timeout);
     voice=audio.createBufferSource();
     voice.buffer=buffer;
-    voice.connect(audio.destination);
+    if(voiceName==='gate_cat.ogg'){
+      // +7 dB places the cat between the two shopkeeper takes.
+      const boost=audio.createGain();
+      boost.gain.value=10**(7/20);
+      voice.connect(boost).connect(audio.destination);
+    }else voice.connect(audio.destination);
     voice.onended=()=>{if(ticket===session)finishScene()};
     fade(quiet,.32);
     voiceStart=audio.currentTime;
