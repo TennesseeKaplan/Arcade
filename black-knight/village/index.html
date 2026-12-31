@@ -3143,7 +3143,7 @@ async function interact(){
       boost.gain.value=10**(7/20);
       voice.connect(boost).connect(audio.destination);
     }else voice.connect(audio.destination);
-    voice.onended=()=>{if(ticket!==session)return; if(voiceName==='agmen.mp3')gallery?.clap(1,audio.currentTime+.35); finishScene()};
+    voice.onended=()=>{if(ticket!==session)return; if(voiceName==='agmen.mp3')gallery?.ovation(); finishScene()};
     gallery?.speech(true);
     fade(quiet,.32);
     voiceStart=audio.currentTime;
@@ -3263,23 +3263,40 @@ function hallMix(ctx, voice, applause, output, chatterDb=0) {
       seat.pan.pan.setTargetAtTime(.79*(dx*Math.cos(yaw)-dz*Math.sin(yaw))/Math.max(1,d),t,.12);
     }
   }
-  function clap(i,when){
-    const src=ctx.createBufferSource(), level=ctx.createGain();
+  // Three sections share one buffer. Offset the recording's natural
+  // crescendo and long tail so the room never falls silent between loops.
+  const clapping=ctx.createGain();
+  clapping.gain.setValueAtTime(0,start);
+  clapping.gain.linearRampToValueAtTime(1,start+1.1);
+  clapping.connect(master);
+  const groups=[[-.54,.97,1.8],[.54,.97,1.8+applause.duration/2],[.08,1.053,.3]].map(([side,rate,offset])=>{
+    const src=ctx.createBufferSource(), pan=ctx.createStereoPanner();
+    const level=ctx.createGain();
     src.buffer=applause;
-    src.playbackRate.value=[1,.92,1.09][i%3];
-    level.gain.value=1.35;
-    src.connect(level).connect(seats[(i*5+1)%6].gain);
-    src.start(when);
+    src.loop=true;
+    src.playbackRate.value=rate;
+    level.gain.value=1.65;
+    pan.pan.value=side;
+    src.connect(level).connect(pan).connect(clapping);
+    src.start(start,offset);
+    return src;
+  });
+  function ovation(){
+    const t=ctx.currentTime;
+    clapping.gain.cancelScheduledValues(t);
+    clapping.gain.setTargetAtTime(1.55,t,.4);
+    clapping.gain.setTargetAtTime(1,t+2.2,1.4);
   }
   function speech(active){
-    for(const seat of seats)seat.chatter.gain.setTargetAtTime(active?0:chatterLevel,ctx.currentTime,active?.055:.23);
+    for(const seat of seats)seat.chatter.gain.setTargetAtTime(active?0:chatterLevel,ctx.currentTime,active ? .055 : .23);
   }
   function stop(){
+    for(const src of groups)src.stop();
     for(const seat of seats)seat.source.stop();
     feedback.disconnect();
     compressor.disconnect();
   }
-  return {listener,clap,speech,stop};
+  return {listener,ovation,speech,stop};
 }
 
 // Combat edges share the joystick channel, including two taps between frames.
@@ -3365,7 +3382,6 @@ window.banquetMode=async inside=>{
     gallery=hallMix(audio,...clips,scoreBus,7);
     if(paused)gallery.speech(true);
     gallery.listener(...listenerPose);
-    gallery.clap(0,audio.currentTime+1);
   }catch(error){console.warn('Hall ambience unavailable',error)}
 };
 
