@@ -3225,7 +3225,9 @@ function hallMix(ctx, voice, applause, output, chatterDb=0) {
   compressor.threshold.value=-12;
   compressor.ratio.value=5;
   master.gain.value=0;
-  master.connect(room).connect(compressor).connect(output);
+  // Fade the entire crowd, including applause and echo, independently of music.
+  const crowd=ctx.createGain();
+  master.connect(room).connect(compressor).connect(crowd).connect(output);
   const echo=ctx.createDelay(.2), feedback=ctx.createGain();
   echo.delayTime.value=.094;
   feedback.gain.value=.24;
@@ -3250,7 +3252,7 @@ function hallMix(ctx, voice, applause, output, chatterDb=0) {
     chatter.gain.value=chatterLevel;
     source.connect(tone).connect(chatter).connect(gain).connect(pan).connect(master);
     source.start(start,offset);
-    return {x,z,gain,pan,source,chatter};
+    return {x,z,gain,pan,source};
   });
   function listener(x,z,yaw,doors){
     const t=ctx.currentTime;
@@ -3288,13 +3290,17 @@ function hallMix(ctx, voice, applause, output, chatterDb=0) {
     clapping.gain.setTargetAtTime(1,t+2.2,1.4);
   }
   function speech(active){
-    for(const seat of seats)seat.chatter.gain.setTargetAtTime(active?0:chatterLevel,ctx.currentTime,active ? .055 : .23);
+    const t=ctx.currentTime, volume=crowd.gain;
+    volume.cancelScheduledValues(t);
+    volume.setValueAtTime(volume.value,t);
+    volume.linearRampToValueAtTime(active?0:1,t+(active ? .055 : .23));
   }
   function stop(){
     for(const src of groups)src.stop();
     for(const seat of seats)seat.source.stop();
     feedback.disconnect();
     compressor.disconnect();
+    crowd.disconnect();
   }
   return {listener,ovation,speech,stop};
 }
